@@ -14,7 +14,7 @@ Recogito stores some information (e.g. responsability ) in `note`. These are pla
 
 ### Places and people
 
-When annotating places and people's names, Recogite represents this ifnormation with `placeName` and `persName` and generates automatically a `@xml:id`. Place names are linked to some external reference with the attribute `@ref`. The only way to identify two places as the same is through this attribute. 
+When annotating places and people's names, Recogito represents this ifnormation with `placeName` and `persName` and generates automatically a `@xml:id`. Place names are linked to some external reference with the attribute `@ref`. The only way to identify two places as the same is through this attribute. 
 
 It was discussed if we can safely assume in general that the links are meant to connect the entities (`@ref`) rather than the annotated instances (`@xml:id`). We reached the conclusion that it would be good to create `listPlace` and `listPerson` elements. This solution would avoid the information in the attributes each time the same entity appears in the text. We could use just the `@ref` attribute to direct to the `@xml:id` of the element in the list and identify properly that two or more occurrences in the text refer to the same entity. This change, however, needs to be discussed by Pelagios and it may become a future deployment.
 
