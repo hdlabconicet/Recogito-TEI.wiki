@@ -33,7 +33,9 @@ It was discussed if we can safely assume in general that the links are meant to 
 Something similar happens the tags provided by editors when annotating people. At present Recogito stores values in an attribute `@ana` (for example, `ana="Duke,Count,Nobleman,Military"`). According to the TEI Guidelines, the value of this attribute should be a pointer that refers to a taxonomy. Rainer will consider the implementation of a taxonomy in the long term; in the meantime, using `@type` could be solution in order to generate a valid TEI document. 
 
 ## Importing TEI / Exporting TEI
-
+To summarize:
+- https://github.com/hdcaicyt/Recogito-TEI/issues/18
+- https://github.com/hdcaicyt/Recogito-TEI/issues/19
 
   
 
