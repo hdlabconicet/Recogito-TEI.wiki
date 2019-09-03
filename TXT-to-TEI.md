@@ -2,7 +2,7 @@ This page contains suggestions to improve the import of TXT files and its conver
 
 ### Date
 
-In the TEI exported document, the `date` element is filled with the value of the (user-defined) "date" metadata field. One problem we found is that `date` was nested in a `p` element. Rainer asked in a issue the following questions: what kind(s) of date(s) do we want to include in the TEI (metadata file, time of upload to Recogito), and how do we best encode them? We agreed that the date should be part of the `biblStruct` when exporting a TEI file. Rainer implemented the change in the codebase, so this change should go live with the next server update. (Note: done. Server updates are very frequent, at least once a week.)
+In the TEI exported document, the `date` element is filled with the value of the (user-defined) "date" metadata field. One problem we found is that `date` was nested in a `p` element. Rainer asked in a issue the following questions: what kind(s) of date(s) do we want to include in the TEI (metadata file, time of upload to Recogito), and how do we best encode them? We agreed that the date should be part of the `biblStruct` when exporting a TEI file. Rainer implemented the change in the codebase, so this change should go live with the next server update. _(Note: done. Server updates are very frequent, at least once a week.)_
 
 ### Paragraphs
 
