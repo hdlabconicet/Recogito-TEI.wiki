@@ -10,7 +10,7 @@ The team suggested that it  would be useful to automatically divide the `body` i
 
 ### Notes
 
-Recogito stores some information (e.g. responsability ) in `note´. These are placed outside the elements they refer to -- as a following-sibling. However, it might be useful to add a `@target` attribute pointing to the corresponding `@xml:id` to make it easier to identify the reference. Rainer is considering this change.
+Recogito stores some information (e.g. responsability ) in `note`. These are placed outside the elements they refer to -- as a following-sibling. However, it might be useful to add a `@target` attribute pointing to the corresponding `@xml:id` to make it easier to identify the reference. Rainer is considering this change.
 
 ### Places and people
 
