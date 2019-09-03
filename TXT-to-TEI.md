@@ -1,4 +1,4 @@
-Suggestions to improve the import of TXT files.
+This page contains suggestions to improve the import of TXT files and its conversion into TEI. 
 
 ### Date
 
