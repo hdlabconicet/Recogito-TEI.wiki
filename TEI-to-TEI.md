@@ -5,4 +5,7 @@ At present metadata from TEI is not retrieved in Recogito Settings. When importi
 
 ### Exporting TEI 
 We encountered a nullpointer error when exporting as TEI. Rainer fixed this bug and now it is working again.
+
+### Representation of mentioned places and people
+As discussed in the page dedicated to the import of plain text, Recogito represents each occurrence in a text of a named entity with `persName` or `placeName`. While places are disambiguated using gazetteers, named people are not. We strongly recommend representing these entities with `person` and `place` in the header, assign them a unique identifier and refer to these elements using a pointer in the occurrence. 
  
