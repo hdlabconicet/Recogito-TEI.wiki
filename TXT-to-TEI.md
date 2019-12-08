@@ -1,5 +1,57 @@
 This page contains suggestions to improve the import of TXT files and its conversion into TEI. 
 
+### Exporting TXT to TEI
+
+When exporting a .txt file as TEI, a select set of metadata fields are converted to header tags. Currently, these are:
+
+- author and title are converted to `titleStmt` -> `title` (e.g. `<title>Homer: The Odyssey<title>`)
+- document owner is converted to `titleStmt` -> `author`
+- upload date becomes `publicationStmt` -> `<p><date>yyyy-MM-dd</date></p>`
+- the following metadata is included in the `sourceDesc` element: 
+  - URL of the document in Recogito
+  - author and title (repeated from `titleStmt` -> `title`)
+  - date provided for the source document
+- the following metadata is included in `profileDesc`:
+  - language
+  - relations
+- Finally, the `encodingDesc` includes another reference to the document URL in Recogito.
+
+Full example (`teiHeader` only!):
+
+```xml
+<teiHeader>
+  <fileDesc>
+    <titleStmt>
+      <title>Homer:  The Odyssey</title>
+      <author>rainer</author>
+    </titleStmt>
+    <publicationStmt>
+      <p><date>2016-07-21</date></p>             
+    </publicationStmt>
+    <sourceDesc>
+      <bibl source="https://recogito.pelagios.org/document/fb2f3hm1ihnwgn"/>
+      <biblStruct>
+        <monogr>
+          <author>Homer</author>
+          <title>The Odyssey</title>
+          <imprint><date>800-700 BC</date></imprint>  
+        </monogr>
+      </biblStruct>
+    </sourceDesc>
+  </fileDesc>
+  <profileDesc>
+    <langUsage>
+      <language ident="grc"/>
+    </langUsage>        
+  </profileDesc>
+  <encodingDesc>
+    <projectDesc><p>Downloaded from https://recogito.pelagios.org/</p></projectDesc>
+  </encodingDesc>
+</teiHeader>
+``` 
+
+
+
 ### Date
 
 In the TEI exported document, the `date` element is filled with the value of the (user-defined) "date" metadata field. One problem we found is that `date` was nested in a `p` element. Rainer asked in a issue the following questions: what kind(s) of date(s) do we want to include in the TEI (metadata file, time of upload to Recogito), and how do we best encode them? We agreed that the date should be part of the `biblStruct` when exporting a TEI file. Rainer implemented the change in the codebase, so this change should go live with the next server update. _(Note: done. Server updates are very frequent, at least once a week.)_
